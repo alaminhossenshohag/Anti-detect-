@@ -1,0 +1,6 @@
+{
+  "name": "Tatsuyo Anti",
+  "description": "Anti-detection browser profile manager with proxy checker, fingerprint generator, isolated WebView sessions, leak tests, and local SQLite storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
