@@ -79,6 +79,19 @@ jobs:
           name: TatsuyoAnti-release-apk
           path: TatsuyoAnti.apk
 
+      - name: Publish Debug Pre-Release on main
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug-latest
+          name: Tatsuyo Anti v2.0.0 (Debug Build)
+          body: |
+            Automated debug APK build from `main` branch (`TatsuyoAnti-debug.apk`).
+            Note: This is a **debug APK** for testing, not a signed production release.
+          prerelease: true
+          make_latest: "false"
+          files: TatsuyoAnti-debug.apk
+
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
